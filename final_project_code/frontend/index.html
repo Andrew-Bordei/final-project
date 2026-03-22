@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FastAPI Music Recommender</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="preconnect" href="https://www.google.com">
+</head>
+<body>
+
+    <h1>NextTrack Music Recommender API</h1>
+
+    <h2>Find Similar Songs</h2>
+    <p>Please provide your song preference parameters</p>
+    
+    <div class="content-wrapper">
+
+        <div class="form-section">
+            <div class="form-container">
+                <div class="input-group">
+                    <label for="valence">Valence (0.0 - 1.0)</label>
+                    <input type="number" id="valence" step="0.01" min="0" max="1" value="0.65">
+                </div>
+
+                <div class="input-group">
+                    <label for="energy">Energy (0.0 - 1.0)</label>
+                    <input type="number" id="energy" step="0.01" min="0" max="1" value="0.48">
+                </div>
+
+                <div class="input-group">
+                    <label for="danceability">Danceability (0.0 - 1.0)</label>
+                    <input type="number" id="danceability" step="0.01" min="0" max="1" value="0.48">
+                </div>
+
+                <div class="input-group">
+                    <label for="tempo">Tempo (BPM)</label>
+                    <input type="number" id="tempo" step="0.1" value="129.2">
+                </div>
+
+                <div class="input-group">
+                    <label for="acousticness">Acousticness</label>
+                    <input type="number" id="acousticness" step="0.001" min="0" max="1" value="0.281">
+                </div>
+
+                <div class="input-group">
+                    <label for="instrumentalness">Instrumentalness</label>
+                    <input type="number" id="instrumentalness" step="0.0001" min="0" max="1" value="0.0002">
+                </div>
+
+                <div class="input-group" style="grid-column: span 2;">
+                    <label for="speechiness">Speechiness (0.0 - 1.0)</label>
+                    <input type="number" id="speechiness" step="0.001" min="0" max="1" value="0.075">
+                </div>
+            </div>
+
+            <div class="btn-area">
+                <button onclick="sendRecommendationRequest()">Recommend</button>
+            </div>
+        </div>
+
+        <div id="player-container">
+            <div id="player"></div>
+        </div>
+
+    </div> 
+
+    <br>
+    <hr>
+
+    <div id="response-area">Your recommended songs will be listed here...</div>
+
+    <script src="frontend.js"></script>
+    
+</body>
+</html>
